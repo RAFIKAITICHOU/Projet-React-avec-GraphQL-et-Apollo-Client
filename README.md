@@ -1,70 +1,62 @@
-# Getting Started with Create React App
+# TP 16 : Projet React avec GraphQL et Apollo Client (`gestion-comptes`)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Application web React consommant une API GraphQL via **Apollo Client** et stylisée avec **Tailwind CSS** pour la gestion des comptes bancaires et de leurs transactions financières (dépôts et retraits).
 
-## Available Scripts
+## Fonctionnalités
 
-In the project directory, you can run:
+- **Gestion des comptes bancaires**
+  - Création d'un compte (`COURANT` ou `EPARGNE`) avec solde initial (`SAVE_COMPTE`).
+  - Affichage de la liste des comptes avec badges de type, date formatée, filtrage par type et suppression (`GET_ALL_COMPTES`, `DELETE_COMPTE`).
+  - Tableau de bord des statistiques de soldes : nombre total de comptes, solde cumulé et solde moyen (`GET_TOTAL_SOLDE`).
+- **Gestion des transactions**
+  - Ajout d'un dépôt (`DEPOT`) ou d'un retrait (`RETRAIT`) sur un compte existant avec validation du solde (`ADD_TRANSACTION`).
+  - Historique des transactions avec filtres (Toutes / Dépôts / Retraits), détails du compte associé et mise à jour automatique des soldes (`GET_ALL_TRANSACTIONS`).
+  - Statistiques des transactions : nombre total, cumul des dépôts et cumul des retraits (`GET_TRANSACTION_STATS`).
+- **Interface responsive et gestion des erreurs**
+  - Mise en page à deux colonnes adaptative avec Tailwind CSS (`grid-cols-1 lg:grid-cols-2`).
+  - États de chargement, gestion des erreurs réseau/GraphQL avec bouton de réessai et messages de confirmation utilisateur.
 
-### `npm start`
+## Prérequis
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Node.js** (version 16 ou supérieure) et **npm**
+- Une API GraphQL exposant le schéma des comptes et transactions sur `/graphql` (par exemple le backend Spring Boot GraphQL sur `http://localhost:8082`, ou le serveur GraphQL local inclus pour les tests).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Structure du projet
 
-### `npm test`
+```text
+gestion-comptes/
+├── mock-server/
+│   └── server.js              # Serveur GraphQL local optionnel pour tester sans backend Spring Boot
+├── public/
+│   └── index.html
+├── src/
+│   ├── apollo/
+│   │   └── client.js          # Configuration Apollo Client (/graphql, InMemoryCache, network-only)
+│   ├── components/
+│   │   ├── CompteList.js      # Liste des comptes, statistiques et suppression
+│   │   ├── CreateCompte.js    # Formulaire de création d'un compte
+│   │   ├── TransactionForm.js # Formulaire d'ajout d'une transaction (dépôt/retrait)
+│   │   └── TransactionList.js # Historique et statistiques des transactions
+│   ├── graphql/
+│   │   ├── interfaces.js      # Définitions de types JSDoc (Compte, Transaction, Stats, Requests)
+│   │   ├── mutations.js       # SAVE_COMPTE, DELETE_COMPTE, ADD_TRANSACTION
+│   │   ├── queries.js         # GET_ALL_COMPTES, GET_TOTAL_SOLDE, GET_ALL_TRANSACTIONS, etc.
+│   │   └── types.js           # Énumérations TypeCompte et TypeTransaction
+│   ├── App.css
+│   ├── App.js                 # Intégration ApolloProvider + grille responsive 2 colonnes
+│   ├── App.test.js            # Test unitaire de rendu principal
+│   └── index.css              # Directives Tailwind CSS (@tailwind base/components/utilities)
+├── package.json               # Inclut "proxy": "http://localhost:8082"
+└── tailwind.config.js
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Dépendances principales
 
-### `npm run build`
+- `react` & `react-dom` — Bibliothèque d'interface utilisateur
+- `@apollo/client` (v3) — Client GraphQL et gestion d'état/cache
+- `graphql` — Moteur de requêtes et schéma GraphQL
+- `tailwindcss` (v3), `postcss`, `autoprefixer` — Framework CSS utilitaire
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Captures
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+![p1](image/p1.png)
